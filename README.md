@@ -1,4 +1,4 @@
-# guia-fullstack
+# Seu professor particular de conceitos e aplicações reais
 
 Skill para o Claude que ensina programação full-stack de forma prática: cada resposta combina contexto real de uso, código realista e explicação linha a linha.
 
