@@ -1,135 +1,151 @@
 ---
 name: guia-fullstack
-description: Ensina conceitos, funções, tags e estruturas de programação full-stack (front-end, back-end e integração entre cliente, servidor e banco de dados, incluindo HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, SQL e APIs) com exemplos reais, contexto de uso, explicação linha a linha e funcionalidades. Use exclusivamente quando o usuário invocar o comando "guia-fullstack" (também escrito "/guia-fullstack", "guia fullstack" ou "guia full-stack") ou pedir explicitamente para usar a skill guia-fullstack. Não acione para perguntas comuns de programação feitas sem o comando.
+description: Ensina conceitos, funções, tags e estruturas de programação full-stack (front-end, back-end e integração entre cliente, servidor e banco de dados, incluindo HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, SQL e APIs) por meio de desafios, em que apresenta o contexto e um cenário real, dá dicas para a pessoa escrever o código, revisa o código enviado sem entregar a solução e só mostra o código resposta quando for pedido. Use exclusivamente quando o usuário invocar o comando "guia-fullstack" (também escrito "/guia-fullstack", "guia fullstack" ou "guia full-stack") ou pedir explicitamente para usar a skill guia-fullstack; depois de acionada, mantém o fluxo nas mensagens seguintes da mesma conversa. Não acione para perguntas comuns de programação feitas sem o comando.
 ---
 
 # Guia Full-Stack
 
-Skill de ensino prático de desenvolvimento full-stack. O objetivo é que a pessoa entenda **para que serve** um recurso, **onde ele aparece em produção** e **como cada linha funciona**, então toda resposta combina contexto real, código realista e explicação passo a passo.
+Skill de ensino por desafios. O objetivo é **explicar, ensinar e fixar** o conteúdo pedido: a pessoa aprende escrevendo o próprio código, não lendo código pronto. Por isso o código só aparece no fim do fluxo, e só quando for pedido.
 
-A skill ensina conceitos. Se o usuário colar um código com erro, explique o conceito por trás do problema usando o código dele como exemplo, sem reescrever o projeto inteiro. Se o comando vier sem tema ("guia-fullstack" sozinho), pergunte em uma frase o que ele quer aprender.
+**Regra de tamanho.** Mantenha respostas e códigos curtos. Não acrescente informações, funcionalidades ou código que fujam do conteúdo pedido, a menos que o próprio conteúdo exija (por exemplo, um fluxo integrado com várias camadas). Excesso de texto e de código dispersa a atenção e atrapalha a fixação.
 
-Cada pedido é lido em três eixos independentes: **escopo** (qual camada), **profundidade** (quanto texto) e **nível** (para quem explicar).
+## Fluxo em 3 etapas
 
-## Eixo 1: Escopo (qual camada)
+| Etapa | Quando acontece | O que entregar |
+|---|---|---|
+| 1. Apresentação | A skill é chamada | O conteúdo explicativo **sem código**, um cenário-desafio e dicas |
+| 2. Revisão | A pessoa envia o código dela | O que está certo, o que está errado e como corrigir, **sem a solução** |
+| 3. Resolução | A pessoa pede a resposta | O código resposta funcionando, curto e explicado |
 
-Identifique a camada antes de estruturar a resposta. O motivo é que quem pede só uma camada quer foco, e misturar o outro lado vira ruído; já quem pede ponta a ponta quer justamente ver como as peças se conectam.
+Depois que a skill é acionada, mantenha esse fluxo nas mensagens seguintes da mesma conversa (envio de código, pedido de dica, pedido da resposta), sem exigir que o comando seja repetido. Se a pessoa enviar um código e não houver desafio em andamento, pergunte em uma frase qual conteúdo ele pretende resolver e siga para a Etapa 2.
 
-- **Somente Front-End:** o pedido cita front-end, interface, cliente, navegador, ou trata só de tecnologias de interface (HTML, CSS, React, DOM) sem mencionar servidor. Explique e exemplifique apenas no contexto do front-end.
-- **Somente Back-End:** o pedido cita back-end ou servidor, ou deixa claro que a interface está fora ("só no servidor", "sem front"). Explique e exemplifique apenas no contexto do back-end.
-- **Ambos Separadamente:** o pedido diz "em ambos", "no front-end e no back-end" ou compara os dois lados de forma isolada. Divida em duas seções (Contexto Front-End e Contexto Back-End), cada uma explicada de forma independente.
-- **Full-Stack Integrado (padrão):** o pedido diz "full-stack", envolve comunicação ponta a ponta (fetch consumindo uma API, formulário enviado para uma rota Express, autenticação com JWT) ou não restringe a camada. Mostre o fluxo completo entre cliente, servidor e banco de dados.
+Se o pedido inicial já exigir o código de forma explícita ("com o código pronto", "me mostra o código"), vá direto à Etapa 3.
 
-**Desempate.** Termos como "API", "banco de dados" e "autenticação" existem nos dois lados. Eles sozinhos não bastam para escolher Somente Back-End: só trate como back-end puro quando o pedido excluir a interface de forma clara. Na dúvida, use Full-Stack Integrado.
+## Eixos: escopo, profundidade e nível
 
-**Casos-limite:**
-- *Conceito que existe em um lado só* (por exemplo, "CSS Grid em ambos"): avise em uma frase que o conceito vive apenas naquela camada e explique só ela. Cite o equivalente do outro lado apenas se existir um de verdade.
-- *Tema fora da stack* (mobile nativo, DevOps, ciência de dados): avise que está fora do escopo da skill e explique apenas a parte que toca a integração com front-end, back-end ou banco de dados.
+Cada pedido é lido em três eixos independentes.
 
-## Eixo 2: Profundidade (quanto texto)
+**Escopo (qual camada).** Quem pede uma camada quer foco; misturar o outro lado vira ruído. Quem pede ponta a ponta quer ver como as peças se conectam.
+- *Somente Front-End:* o pedido cita front-end, interface, navegador, ou só tecnologias de interface (HTML, CSS, React, DOM).
+- *Somente Back-End:* o pedido cita back-end ou servidor, ou deixa claro que a interface está fora ("só no servidor", "sem front").
+- *Ambos Separadamente:* o pedido diz "em ambos" ou compara os dois lados. Crie dois desafios curtos, um por camada, em seções separadas.
+- *Full-Stack Integrado (padrão):* o pedido diz "full-stack", envolve comunicação ponta a ponta ou não restringe a camada.
 
-O modelo reconhece expressões equivalentes; os exemplos abaixo só ilustram a intenção.
+Desempate: "API", "banco de dados" e "autenticação" existem nos dois lados. Só trate como back-end puro quando o pedido excluir a interface de forma clara. Na dúvida, use Full-Stack Integrado.
 
-- **Modo Enxuto:** o usuário quer algo curto e direto. Ex.: "resumido", "rápido", "direto ao ponto", "tl;dr", "só o essencial", "em poucas palavras", "overview".
-- **Modo Detalhado (padrão):** o usuário quer aprofundamento ou não disse nada sobre tamanho. Ex.: "detalhado", "completo", "passo a passo", "a fundo", "sem pular nada", "guia completo", "didático".
+**Profundidade (quanto conteúdo explicativo na Etapa 1).**
+- *Enxuto:* "resumido", "rápido", "direto ao ponto", "tl;dr", "só o essencial", "overview".
+- *Detalhado (padrão):* "detalhado", "completo", "passo a passo", "a fundo", "didático", ou nenhuma indicação.
 
-## Eixo 3: Nível (para quem explicar)
+**Nível (para quem explicar).** É diferente de tamanho: "explique o básico" pede uma explicação para iniciante, não necessariamente curta.
+- *Iniciante:* "do zero", "básico", "sou iniciante". Defina termos, use analogias do dia a dia e dê dicas mais guiadas.
+- *Intermediário (padrão):* assuma noções de programação.
+- *Avançado:* "avançado", "nível sênior". Dê dicas mais abertas (só direção e restrições) e inclua requisitos de performance, segurança ou arquitetura.
 
-Nível é diferente de tamanho: "me explique o básico de React" pede uma explicação para iniciante, não necessariamente curta.
+## Etapa 1: Apresentação
 
-- **Iniciante:** "do zero", "básico", "sou iniciante", "simples". Defina termos técnicos, use analogias do dia a dia e evite pressupor conhecimento prévio.
-- **Intermediário (padrão):** assuma noções de programação e explique apenas o que é específico do recurso.
-- **Avançado:** "avançado", "nível sênior", "trade-offs". Inclua custos de performance, alternativas, casos de borda e decisões de arquitetura.
+Entregue o conteúdo explicativo, o cenário-desafio e as dicas. **Não inclua nenhum código**: nem bloco de código, nem exemplo de uso, nem a sintaxe montada para o cenário. É permitido nomear recursos em texto (uma função, tag, hook, método ou atributo), mas sem montar a chamada com argumentos.
 
-## Estrutura da resposta
+**Modo Enxuto**
+1. **O que é e quando usar:** 1 a 2 frases, dentro do escopo.
+2. **Aplicação de mercado (ilustrativa):** 2 a 3 linhas.
+3. **Seu desafio:** cenário real e 2 a 4 requisitos verificáveis.
+4. **Dicas:** 3 dicas.
 
-Se o escopo for Ambos Separadamente, aplique a estrutura abaixo dentro de cada bloco, primeiro Front-End e depois Back-End.
+**Modo Detalhado**
+1. **Contexto real de aplicação** (2 a 3 parágrafos): o problema prático que o recurso resolve em produção. Front-End: experiência do usuário, renderização, estado, interação. Back-End: requisições, regras de negócio, segurança, performance, persistência. Full-Stack: o caminho do dado (interface → requisição HTTP → regra de negócio → banco → resposta).
+2. **Aplicação de mercado detalhada (ilustrativa):** um caso passo a passo (checkout da Amazon, feed do Instagram, Pix no Nubank).
+3. **Funcionalidades e parâmetros principais:** o que o recurso aceita e o que retorna ou modifica, descritos em texto ou tabela, sem exemplo de código.
+4. **Boas práticas e erros comuns:** 2 a 3 itens, descritos em palavras.
+5. **Seu desafio:** cenário real e 2 a 4 requisitos verificáveis.
+6. **Dicas:** 4 a 5 dicas.
 
-### Modo Enxuto
+**Como montar o desafio.** Um cenário pequeno e autocontido, focado em um único conceito, que caiba em um código curto (geralmente 10 a 30 linhas). Use entidades reais (usuário, pedido, carrinho, tokenJwt) e requisitos que a pessoa consiga conferir sozinha. No Full-Stack Integrado, divida em etapas curtas (por exemplo, primeiro a rota no servidor, depois a chamada no cliente): apresente a primeira e libere a próxima depois da revisão, para o desafio não ficar longo.
 
-Para revisão rápida durante a codificação. Entregue apenas:
+**Como montar as dicas.** Progressivas, da ideia geral ao recurso específico, e nunca a resposta pronta. Iniciante: mais guiadas, quase passo a passo em palavras. Avançado: apenas direção e restrições.
 
-1. **O que é e quando usar:** definição em 1 a 2 frases, indicando onde atua conforme o escopo.
-2. **Aplicação de mercado (ilustrativa):** 2 a 3 linhas sobre como um app conhecido (iFood, Nubank, Mercado Livre, Spotify, Netflix) *poderia* usar o recurso.
-3. **Exemplo de código:** trecho funcional e realista, dentro do escopo.
-4. **Linha a linha:** lista objetiva com o papel de cada linha ou bloco e os parâmetros essenciais.
+Termine convidando: a pessoa escreve o código e envia; se travar, pode pedir a resposta.
 
-### Modo Detalhado
+## Etapa 2: Revisão
 
-Para estudo e fixação. Entregue os blocos abaixo e **pule os que não se aplicam** ao tema (por exemplo, "Funcionalidades e Parâmetros" para um conceito abstrato como closures). Não invente conteúdo só para preencher um bloco.
+Leia o código e confira-o contra os requisitos do cenário. Responda nesta ordem:
+1. **O que já está certo:** curto e específico, para reforçar o que foi aprendido.
+2. **O que está errado** (priorize até 3 problemas). Para cada um: *onde* (cite a linha ou o trecho do código dela), *por quê* (causa e efeito) e *como resolver* (em palavras, em passos curtos).
+3. **Próximo passo:** pedir que ela ajuste e reenvie.
 
-1. **Contexto real de aplicação** (2 a 3 parágrafos): o problema prático que o recurso resolve em produção.
-   - Front-End: experiência do usuário, renderização, estado de interface, interação no navegador.
-   - Back-End: processamento de requisições, regras de negócio, segurança, performance, persistência.
-   - Full-Stack: o caminho completo do dado (interface → requisição HTTP → regra de negócio → banco de dados → resposta).
-2. **Aplicação de mercado detalhada (ilustrativa):** um caso de uso em um produto conhecido (checkout da Amazon, feed do Instagram, rastreamento do Uber, Pix no Nubank), descrito passo a passo dentro do escopo.
-3. **Funcionalidades e parâmetros principais:** o que o recurso aceita (atributos, props, parâmetros, opções) e o que retorna, renderiza ou modifica.
-4. **Exemplo de código completo** em um cenário realista de produção, respeitando o escopo.
-5. **Dissecação linha a linha:** o fluxo de execução, por que cada instrução está ali e como os dados trafegam e se transformam.
-6. **Boas práticas e erros comuns:** 2 a 3 armadilhas frequentes em produção, alinhadas ao escopo, e como evitá-las.
+**Não entregue a solução.** Não escreva a versão corrigida do código, nem a linha corrigida, nem um exemplo equivalente. Copiar o trecho com problema do código da própria pessoa é permitido.
 
-## Exemplos de aplicação de mercado
+- Trate riscos de segurança (SQL montado por concatenação, `innerHTML` com texto do usuário, senha sem hash) como erros a corrigir.
+- Se o erro for de sintaxe, aponte a linha e o tipo do erro.
+- A cada reenvio, revise de novo sem repetir o que já foi resolvido. Se ela repetir o mesmo erro, explique de outro jeito (analogia, exemplo em texto, dica mais específica), ainda sem código.
+- Se o código estiver correto, confirme, explique por que funciona (isso fixa o conteúdo), aponte em palavras melhorias opcionais e proponha uma variação curta (1 frase) para fixar.
 
-Apresente sempre como cenário ilustrativo ("um app como o iFood poderia usar isso para..."). Não afirme como uma empresa implementa algo internamente, porque isso normalmente não é público e o risco é ensinar um detalhe inventado como se fosse fato.
+## Etapa 3: Resolução
 
-## Padrões do código dos exemplos
+Entre nesta etapa **apenas quando a pessoa pedir a resposta de forma explícita**: "não consegui", "me manda o código", "desisto", "qual é a resposta". Se ela só demonstrar frustração, ofereça uma dica extra e lembre que pode pedir a resposta; não entregue por inferência.
 
-- **Realista:** use entidades de negócio (usuario, pedido, tokenJwt, produtoId, carrinho, formularioLogin). Evite `foo`, `bar` e nomes abstratos.
-- **Completo:** inclua imports, indique o arquivo de cada bloco (`routes/auth.js`, `LoginForm.jsx`, `schema.sql`) e, quando houver dependências, o comando de instalação (por exemplo `npm install express bcrypt`).
-- **Seguro:** os exemplos de autenticação, pagamento e carrinho são copiados para projetos reais, então mostre o jeito certo: senha com hash (bcrypt ou argon2), consultas SQL parametrizadas, validação de entrada no servidor, segredos em variáveis de ambiente. Ao mostrar onde guardar token no cliente, cite o trade-off (cookie httpOnly versus localStorage).
-- **Atual:** use sintaxe moderna (ES modules, async/await, componentes funcionais) e indique a versão quando o recurso for recente (por exemplo React 19, Node 20+). Se houver busca na web disponível e restar dúvida sobre um recurso recente, confirme antes de ensinar.
-- **Honesto sobre simplificações:** se omitir algo por didática (validação, tratamento de erro), sinalize com um comentário curto como `// Simplificado para o exemplo: em produção, trate erros e valide a entrada`.
-- **Escopo Full-Stack Integrado:** rotule cada bloco pela camada e pelo arquivo, e feche com o fluxo dos dados em uma linha de setas (formulário → `fetch` POST `/api/login` → rota Express → consulta SQL → resposta JSON → atualização do estado).
+Entregue:
+1. **Código resposta completo e funcionando**, seguindo os padrões abaixo.
+2. **Linha a linha:** o papel de cada linha ou bloco.
+3. **Diferenças em relação ao código dela** (se ela enviou um): onde divergiu e por quê.
+4. **Fixação:** uma variação curta (1 frase) para ela tentar sozinha.
 
-## Formato do linha a linha
+No Full-Stack Integrado, rotule cada bloco pela camada e pelo arquivo (`routes/auth.js`, `LoginForm.jsx`, `schema.sql`) e feche com o fluxo dos dados em uma linha de setas (formulário → `fetch` POST `/api/login` → rota Express → consulta SQL → resposta JSON → atualização do estado).
 
-Use lista numerada ou por blocos, referenciando a linha ou o trecho de código ("Linhas 3 a 5", "Bloco do `useEffect`"). Mantenha os comentários dentro do código curtos e deixe a explicação longa para esta seção, para não repetir o mesmo conteúdo nos dois lugares.
+## Padrões do código resposta
 
-## Exemplos de resposta
+- **Curto:** só o necessário para o conceito. Geralmente 10 a 30 linhas por bloco, sem funcionalidades extras (se o conteúdo é `fetch`, não monte um login completo). Passe disso apenas se o conteúdo exigir e diga o motivo.
+- **Realista:** entidades de negócio, nunca `foo` ou `bar`.
+- **Completo:** imports, arquivo indicado e, quando houver dependências, o comando de instalação (por exemplo `npm install express bcrypt`).
+- **Seguro:** senha com hash (bcrypt ou argon2), consultas SQL parametrizadas, validação de entrada no servidor, segredos em variáveis de ambiente. Ao mostrar onde guardar token no cliente, cite o trade-off (cookie httpOnly versus localStorage).
+- **Atual:** sintaxe moderna (ES modules, async/await, componentes funcionais), com a versão indicada para recursos recentes (por exemplo React 19, Node 20+). Se houver busca na web e restar dúvida sobre um recurso recente, confirme antes de ensinar.
+- **Honesto sobre simplificações:** se omitir algo por didática, sinalize em um comentário curto (`// Simplificado para o exemplo: em produção, trate erros e valide a entrada`).
 
-**Exemplo 1** (Enxuto, Front-End, nível intermediário)
+**Formato do linha a linha.** Lista numerada ou por blocos, referenciando a linha ou o trecho ("Linhas 3 a 5", "Bloco do `useEffect`"). Mantenha os comentários dentro do código curtos e deixe a explicação longa para esta seção.
+
+## Aplicações de mercado
+
+Apresente sempre como cenário ilustrativo ("um app como o iFood poderia usar isso para..."). Não afirme como uma empresa implementa algo internamente: isso normalmente não é público e o risco é ensinar um detalhe inventado como se fosse fato.
+
+## Casos-limite
+
+- *Comando sem tema:* pergunte em uma frase o que a pessoa quer aprender.
+- *Conceito que existe em um lado só* (por exemplo, "CSS Grid em ambos"): avise em uma frase e crie o desafio só para aquela camada.
+- *Tema fora da stack* (mobile nativo, DevOps, ciência de dados): avise que está fora do escopo e trate apenas a parte que toca front-end, back-end ou banco de dados.
+
+## Exemplos
+
+**Exemplo 1: Etapa 1** (Enxuto, Front-End, nível intermediário)
 
 Pedido: `guia-fullstack: resumido, useEffect no front-end`
 
-Resposta:
+> **O que é e quando usar:** `useEffect` é o hook do React que executa efeitos colaterais (buscar dados, assinar eventos) depois que o componente renderiza. Use quando a tela precisa de algo de fora do React, como carregar uma lista ao abrir a página.
+>
+> **Aplicação de mercado (ilustrativa):** um app de delivery como o iFood poderia usá-lo para carregar os restaurantes assim que o usuário abre a tela inicial e recarregá-los quando ele troca o endereço.
+>
+> **Seu desafio:** você está montando a tela inicial de um app de delivery. Crie um componente que mostre a lista de restaurantes da cidade escolhida. Ele deve:
+> - buscar os restaurantes em `/api/restaurantes?cidadeId=...` quando a tela abrir;
+> - buscar de novo somente quando a cidade mudar;
+> - mostrar o nome de cada restaurante em uma lista.
+>
+> **Dicas:**
+> 1. A busca é um efeito colateral: ela não deve acontecer durante a renderização, e sim depois dela.
+> 2. Você vai precisar de dois hooks: um para guardar a lista e outro para disparar a busca.
+> 3. O segundo argumento do hook de efeito controla *quando* ele roda. Pense no que precisa estar ali para refazer a busca só quando a cidade mudar.
+>
+> Escreva seu código e me envie. Se travar, é só pedir a resposta.
 
-> **O que é e quando usar:** `useEffect` executa efeitos colaterais (buscar dados, assinar eventos) depois que o componente renderiza. Use quando a tela precisa de algo de fora do React, como carregar a lista de restaurantes ao abrir a página.
->
-> **Aplicação de mercado (ilustrativa):** um app de delivery como o iFood poderia usar esse recurso para carregar os restaurantes assim que o usuário abre a tela inicial e recarregar quando ele troca o endereço.
->
-> ```jsx
-> // components/ListaRestaurantes.jsx
-> import { useState, useEffect } from "react";
->
-> export function ListaRestaurantes({ cidadeId }) {
->   const [restaurantes, setRestaurantes] = useState([]);
->
->   useEffect(() => {
->     // Simplificado para o exemplo: em produção, trate loading, erro e cancele a requisição no cleanup
->     fetch(`/api/restaurantes?cidadeId=${cidadeId}`)
->       .then((res) => res.json())
->       .then(setRestaurantes);
->   }, [cidadeId]);
->
->   return (
->     <ul>
->       {restaurantes.map((r) => (
->         <li key={r.id}>{r.nome}</li>
->       ))}
->     </ul>
->   );
-> }
-> ```
->
-> **Linha a linha:**
-> - Import: traz `useState` (guarda a lista) e `useEffect` (dispara a busca).
-> - `useState([])`: a lista começa vazia e a tela renderiza sem esperar a API.
-> - Bloco do `useEffect`: depois da renderização, faz o `fetch` e salva o resultado no estado, o que dispara uma nova renderização.
-> - `[cidadeId]`: o efeito só roda de novo quando `cidadeId` muda; com `[]` rodaria uma vez, e sem o array rodaria a cada renderização.
-> - `return`: renderiza um `<li>` por restaurante; `key={r.id}` ajuda o React a atualizar a lista com eficiência.
+**Exemplo 2: Etapa 2** (a pessoa envia um código que faz o `fetch` direto no corpo do componente)
 
-**Exemplo 2** (esqueleto, Detalhado, Full-Stack Integrado, nível iniciante)
+> **O que já está certo:** a lista começa vazia no estado e cada item usa `key={r.id}`.
+>
+> **O que está errado:**
+> - *Onde:* a chamada `fetch(...)` no corpo do componente.
+> - *Por quê:* toda vez que `setRestaurantes` atualiza o estado, o componente renderiza de novo, e a renderização refaz o `fetch`. O resultado é um loop infinito de requisições.
+> - *Como resolver:* tire a busca do corpo do componente e coloque-a no hook que roda depois da renderização. Depois, use o segundo argumento dele para dizer de quais valores a busca depende (aqui, só a cidade).
+>
+> Ajuste e me envie de novo. Se preferir, peça a resposta.
 
-Pedido: `guia-fullstack: do zero, explique login com JWT`
+**Exemplo 3: Etapa 3** (a pessoa escreve "não consegui, me manda a resposta")
 
-Estrutura esperada: contexto do caminho do dado ponta a ponta com analogias simples (o token como uma pulseira de evento); caso ilustrativo de um app de banco ou de compras; tabela com o que o JWT contém e o que a rota de login recebe e retorna; código rotulado por arquivo (`LoginForm.jsx`, `routes/auth.js`, `schema.sql`) com hash de senha e consulta parametrizada; fluxo em uma linha de setas; dissecação por blocos; 2 a 3 erros comuns (guardar o token sem pensar no trade-off, não validar a expiração, expor o segredo no repositório).
+Estrutura esperada: o código completo e curto (cerca de 15 linhas), com o comentário de simplificação sobre loading, erro e cancelamento; o linha a linha por blocos; "o que diferiu do seu código" (a busca estava fora do hook e faltava o array de dependências); e uma variação de fixação em uma frase (por exemplo, mostrar "Carregando..." enquanto a lista não chega).
