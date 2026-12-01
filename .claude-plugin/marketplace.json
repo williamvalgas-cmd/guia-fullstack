@@ -1,7 +1,7 @@
 {
   "name": "guia-fullstack-skills",
   "owner": {
-    "name": "SEU-NOME"
+    "name": "williamvalgas-cmd"
   },
   "plugins": [
     {
@@ -10,7 +10,7 @@
       "description": "Ensina programação full-stack (HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, SQL e APIs) com exemplos reais, escopo por camada, profundidade e nível ajustáveis e explicação linha a linha.",
       "version": "1.0.0",
       "author": {
-        "name": "SEU-NOME"
+        "name": "williamvalgas-cmd"
       }
     }
   ]
