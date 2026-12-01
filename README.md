@@ -61,7 +61,7 @@ Se você já quiser o código de cara, peça de forma explícita (por exemplo, "
 ### Claude Code, como plugin
 
 ```text
-/plugin marketplace add SEU-USUARIO/guia-fullstack
+/plugin marketplace add williamvalgas-cmd/guia-fullstack
 /plugin install guia-fullstack@guia-fullstack-skills
 ```
 
@@ -70,7 +70,7 @@ Skills instaladas por plugin ganham o nome do plugin como prefixo, então o coma
 ### Claude Code, manualmente
 
 ```bash
-git clone https://github.com/SEU-USUARIO/guia-fullstack.git
+git clone https://github.com/williamvalgas-cmd/guia-fullstack.git
 cp -r guia-fullstack/skills/guia-fullstack ~/.claude/skills/
 ```
 
@@ -79,25 +79,13 @@ Isso instala a skill para todos os seus projetos. Para usá-la em um projeto esp
 ### Pela CLI da comunidade
 
 ```bash
-npx skills add SEU-USUARIO/guia-fullstack
+npx skills add williamvalgas-cmd/guia-fullstack
 ```
 
 ### Claude.ai
 
 Baixe o arquivo `guia-fullstack.skill` na aba **Releases** deste repositório. O passo a passo de instalação no app está na central de ajuda: https://support.claude.com
 
-## Estrutura do repositório
-
-```text
-guia-fullstack/
-├── .claude-plugin/
-│   └── marketplace.json
-├── skills/
-│   └── guia-fullstack/
-│       └── SKILL.md
-├── README.md
-└── LICENSE
-```
 
 ## Contribuindo
 
